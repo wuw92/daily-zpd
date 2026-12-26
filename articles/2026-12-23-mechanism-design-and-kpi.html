@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么指标一旦变成 KPI，系统就开始长出“寄生虫”？ · Daily</title>
+  <style>:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #3f3a36;
+  --muted: #78716c;
+  --rule: #e7e5e4;
+  --accent: #1f6f78;
+  --accent-bg: #eef7f8;
+  --warn-bg: #fde8e8;
+  --warn-border: #c85a5a;
+  --warn-ink: #b84444;
+  --code-bg: #f5f5f4;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --surface: #1c1a18;
+    --ink: #f5f4f0;
+    --ink-soft: #d6d3d1;
+    --muted: #a8a29e;
+    --rule: #2e2b28;
+    --accent: #5ec2cc;
+    --accent-bg: #172729;
+    --warn-bg: #3a1e1e;
+    --warn-border: #c85a5a;
+    --warn-ink: #f2a2a2;
+    --code-bg: #262320;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { opacity: 0.78; }
+
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 36px 20px 72px;
+}
+@media (min-width: 640px) {
+  .wrap { padding: 56px 28px 96px; }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--ink); opacity: 1; }
+.site-brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink) !important;
+  letter-spacing: 0.04em;
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.site-nav-links a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.back-link:hover { color: var(--accent); opacity: 1; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: 18px;
+  margin: 0;
+  color: var(--ink);
+}
+.section-head a {
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.section-head a:hover { color: var(--accent); opacity: 1; }
+.pinned-card {
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  margin: 12px 0 24px;
+}
+.pinned-card h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  margin: 6px 0 8px;
+}
+.pinned-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.pinned-card h3 a:hover { color: var(--accent); opacity: 1; }
+.pinned-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.mast {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.mast h1 {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  letter-spacing: 0.02em;
+}
+.mast p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+article h1 {
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.38;
+  margin: 0 0 16px;
+}
+article h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 36px 0 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+article h3 {
+  font-size: 17px;
+  margin: 24px 0 10px;
+}
+article p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+}
+article strong { color: var(--ink); font-weight: 600; }
+article ul, article ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: var(--ink-soft);
+}
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+article hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 32px 0;
+}
+article figure {
+  margin: 24px 0;
+  padding: 18px 16px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+article figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+article figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 20px 0;
+}
+.table-wrap table { margin: 0; min-width: 420px; }
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14.5px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+article th, article td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+article th {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--code-bg);
+}
+article tr:last-child td { border-bottom: 0; }
+article details {
+  margin: 20px 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+article details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+article details summary::-webkit-details-marker { display: none; }
+article details summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 13px;
+}
+article details[open] summary::before {
+  transform: rotate(90deg);
+}
+article details[open] summary {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+article details > *:last-child { margin-bottom: 0; }
+.copy-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.copy-btn:hover { opacity: 0.85; }
+.copy-hint { font-size: 13px; color: var(--muted); }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+.pager a {
+  color: var(--muted);
+  text-decoration: none;
+  max-width: 48%;
+}
+.pager a:hover { color: var(--accent); opacity: 1; }
+.heuristic-card {
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+}
+.heuristic-card blockquote {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.heuristic-card a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.heuristic-card a:hover { color: var(--accent); opacity: 1; }
+
+.issue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.issue-card {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.issue-card:first-child { padding-top: 4px; }
+.issue-card h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 6px 0 8px;
+}
+.issue-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.issue-card h2 a:hover { color: var(--accent); opacity: 1; }
+.issue-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="site-brand" href="../index.html">Daily</a>
+      <div class="site-nav-links"><a href="../index.html">今日</a><a href="../articles.html" class="active">认知拓展</a><a href="../heuristics.html">判断尺</a><a href="../care.html">备孕与下厨</a></div>
+    </nav>
+    <a class="back-link" href="../articles.html">← 返回认知拓展</a>
+<article>
+  <div class="meta">
+    <span>第 1 期 · 2026-12-23 · 博弈论与机制设计 · 主视野约 3 分钟</span>
+    <span class="badge">L2（分层阅读版）</span>
+  </div>
+  <h1>为什么指标一旦变成 KPI，系统就开始长出“寄生虫”？</h1>
+  <blockquote><p><strong>先猜 5 秒</strong>：一台绝版硬件你心里最多值 1000 元，10 个人密封报价。如果规则是“最高价得，但只付全场<strong>第二高</strong>的价”，你还会像平时那样故意压价填 800 吗？带着直觉往下看。</p></blockquote>
+<p>在搜索排序或工程管理里，代理指标失真是常见现象：拿点击率（CTR）考核排序，标题党会迅速挤占首页；拿工单关闭数衡量产出，正常需求会被拆碎。1975 年，英国经济学家 Charles Goodhart 总结了<strong>古德哈特定律</strong>：任何观察到的统计规律，一旦被施加压力用于控制目的，就会趋向崩塌[1]。原因不在道德，而在<strong>代理指标（proxy）只是真实目标的局部投影</strong>——一旦激励直接绑在代理指标上，最快拉高指标的路径往往落在“指标高、真实目标受损”的缝隙里。</p>
+<h2>把“说真话”写进规则：维克里次价密封拍卖</h2>
+<p>事后不断打补丁之所以被动，是因为参与者的私有信息与利益仍站在系统对立面。2007 年诺贝尔经济学奖奠基的<strong>机制设计（Mechanism Design）</strong>反过来思考：能否设计一套规则，让理性参与者算完账后发现<strong>诚实上报对自己最划算</strong>（即<strong>激励相容，Incentive Compatibility</strong>）[2]？</p>
+<p>William Vickrey 在 1961 年提出的<strong>次价密封拍卖</strong>给出了极简解法：<strong>出价最高者胜出，但成交价取全场第二高的报价</strong>[3]。它起作用的关键，在于把<strong>“决定你能不能赢的条件（你的报价）”</strong>与<strong>“决定你要付多少钱的条件（别人的最高报价 B）”</strong>彻底解耦了——压价换不来折扣，抬价只会在买贵时生效，如实报出 1000 元在所有情况下都不劣于撒谎。</p>
+<figure>
+  <svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="维克里次价拍卖不同对手最高价B区间的盈亏数轴">
+    <line x1="36" y1="68" x2="604" y2="68" stroke="var(--muted)" stroke-width="2"/>
+    <polygon points="604,68 594,63 594,73" fill="var(--muted)"/>
+    <text x="610" y="72" font-size="12" fill="var(--muted)">B</text>
+    <rect x="195" y="54" width="130" height="28" rx="4" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1.2"/>
+    <rect x="325" y="54" width="130" height="28" rx="4" fill="var(--warn-bg)" stroke="var(--warn-border)" stroke-width="1.2"/>
+    <line x1="195" y1="48" x2="195" y2="88" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="325" y1="44" x2="325" y2="92" stroke="var(--ink)" stroke-width="2"/>
+    <line x1="455" y1="48" x2="455" y2="88" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="195" y="38" text-anchor="middle" font-size="12.5" fill="var(--ink)">800（压价）</text>
+    <text x="325" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">1000（真实心理价）</text>
+    <text x="455" y="38" text-anchor="middle" font-size="12.5" fill="var(--ink)">1200（抬价）</text>
+    <text x="115" y="114" text-anchor="middle" font-size="12" fill="var(--muted)">B &lt; 800</text>
+    <text x="115" y="132" text-anchor="middle" font-size="11.5" fill="var(--muted)">报800与报1000</text>
+    <text x="115" y="148" text-anchor="middle" font-size="11.5" fill="var(--muted)">都赢且都付 B</text>
+    <text x="260" y="114" text-anchor="middle" font-size="12" fill="var(--accent)" font-weight="600">800 &lt; B &lt; 1000</text>
+    <text x="260" y="132" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">压价报800反而输掉</text>
+    <text x="260" y="148" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">错失盈利 1000−B</text>
+    <text x="390" y="114" text-anchor="middle" font-size="12" fill="var(--warn-ink)" font-weight="600">1000 &lt; B &lt; 1200</text>
+    <text x="390" y="132" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">抬价报1200被迫买单</text>
+    <text x="390" y="148" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">净亏损 B−1000</text>
+    <text x="530" y="114" text-anchor="middle" font-size="12" fill="var(--muted)">B &gt; 1200</text>
+    <text x="530" y="132" text-anchor="middle" font-size="11.5" fill="var(--muted)">无论怎么报</text>
+    <text x="530" y="148" text-anchor="middle" font-size="11.5" fill="var(--muted)">都赢不了</text>
+  </svg>
+  <figcaption>他人最高报价 B 落在不同区间时，压价（800）与抬价（1200）相对如实报价（1000）的盈亏变化</figcaption>
+</figure>
+<blockquote><p><strong>可复用的判断尺</strong>：在继续给 KPI 或反作弊规则打补丁之前，先看清楚参与者的私有信息是什么，以及当前规则究竟把“评价结果”和“切身利益”耦合在了哪里。</p></blockquote>
+<details>
+  <summary>展开具体数字算账：代 B = 700 / 900 / 1100 三点验证</summary>
+  <div class="table-wrap"><table>
+    <thead>
+      <tr>
+        <th>你的做法</th>
+        <th>相比“如实报 1000”，唯一改变结果的区间</th>
+        <th>具体点值举例与结果变化</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>压价报 800</strong></td>
+        <td>800 &lt; B &lt; 1000</td>
+        <td>若 B=700 都付 700 没省钱；若 B=900 本可净赚 100，压价后直接输掉（<strong>少赚</strong>）</td>
+      </tr>
+      <tr>
+        <td><strong>抬价报 1200</strong></td>
+        <td>1000 &lt; B &lt; 1200</td>
+        <td>若 B=1100 本不买不亏，抬价后必须付 1100 买仅值 1000 的物品（<strong>净亏 100</strong>）</td>
+      </tr>
+      <tr>
+        <td><strong>如实报 1000</strong></td>
+        <td>——</td>
+        <td>在所有 B 的取值下都不劣于撒谎（<strong>弱占优策略</strong>）</td>
+      </tr>
+    </tbody>
+  </table></div>
+</details>
+<details>
+  <summary>展开现实案例与失效边界（ACGME 问卷 / 多均衡合谋 / 双边交易不可能定理）</summary>
+  <ul>
+    <li><strong>医学问卷失真案例</strong>：美国住院医师评审机构（ACGME）用匿名问卷调查医院是否让医生超时工作并挂钩项目资质，项目主任提前暗示影响声誉，最终绝大多数医生勾选了“从未超时”[1]。</li>
+    <li><strong>多均衡与合谋（Implementation Theory）</strong>：Eric Maskin（1977）指出，理想均衡之外常并存糟糕均衡[2]。若买家私下合谋或拍卖方偷看最高价伪造“次高价”，次价拍卖即刻失效。</li>
+    <li><strong>双边交易权衡与显示原理</strong>：在买卖双方各持私有估值的双边交易里，不存在机制能同时保证“双方说真话、自愿参与、总能成交且无需外部补贴”；Myerson 的显示原理则将制度搜索归约到直接激励相容机制，用于判定目标在数学上是否可兼得[2]。</li>
+  </ul>
+</details>
+<hr>
+<h2>参考来源</h2>
+<ul><li>[1] Christopher Mattson, Reamer L. Bushardt, Anthony R. Artino Jr (2021), <em>"When a Measure Becomes a Target, It Ceases to be a Good Measure"</em>, Journal of Graduate Medical Education (PMC7901608) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7901608/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC7901608/</a></li><li>[2] The Royal Swedish Academy of Sciences (2007), <em>The Prize in Economic Sciences 2007 — Popular Information: Asymmetric Information and Economic Institutions</em> (Hurwicz, Maskin &amp; Myerson) — <a href="https://www.nobelprize.org/prizes/economic-sciences/2007/popular-information/" target="_blank" rel="noopener noreferrer">https://www.nobelprize.org/prizes/economic-sciences/2007/popular-information/</a></li><li>[3] William Vickrey (1961), <em>Counterspeculation, Auctions, and Competitive Sealed Tenders</em>, The Journal of Finance, 16(1): 8–37 — <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/j.1540-6261.1961.tb02789.x" target="_blank" rel="noopener noreferrer">https://onlinelibrary.wiley.com/doi/full/10.1111/j.1540-6261.1961.tb02789.x</a></li></ul>
+<hr>
+<h2>理解检验（3 题，直接回微信作答即可）</h2>
+<ol><li><strong>【解耦机制】</strong> 在维克里次价密封拍卖中，为什么把报价压低到真实心理价以下无法帮你省钱？规则把哪两个原本绑在一起的条件解耦了？</li><li><strong>【区间判断】</strong> 假设你的真实心理价是 1000 元，你为了必胜故意报了 1500 元。请写出<strong>具体什么范围的他人最高报价 B</strong> 会让你净亏钱，并说明为什么 B 落在这个范围外时，报 1500 元和报 1000 元没有区别。</li><li><strong>【结构成因】</strong> 为什么说 KPI 失真不能只归因于“道德问题”？用“真实目标”和“代理指标（proxy）”的关系解释，激励绑在代理指标上之后优化方向发生了什么偏移？</li></ol>
+  <div class="copy-row">
+  <button class="copy-btn" type="button" onclick="(function(b){navigator.clipboard.writeText('第 1 期作答：\n1. \n2. \n3. ').then(function(){b.textContent='已复制，切回微信粘贴即可';setTimeout(function(){b.textContent='复制微信答题模板';},2200);});})(this)">复制微信答题模板</button>
+  <span class="copy-hint">有兴致随时回微信作答，没空可直接跳过</span>
+</div>
+  <nav class="pager"><span></span><a href="2026-12-24-collider-bias-and-bad-controls.html">下一期：为什么在数据里“多加一个过滤条件”，反而可能造出假关联？ →</a></nav>
+</article>
+    <footer class="footer">Daily · 每日认知拓展与生活笔记</footer>
+  </div>
+</body>
+</html>

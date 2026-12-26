@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>姜丝清蒸三文鱼配白灼西兰花 · Daily</title>
+  <style>:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --ink-soft: #3f3a36;
+  --muted: #78716c;
+  --rule: #e7e5e4;
+  --accent: #1f6f78;
+  --accent-bg: #eef7f8;
+  --warn-bg: #fde8e8;
+  --warn-border: #c85a5a;
+  --warn-ink: #b84444;
+  --code-bg: #f5f5f4;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --surface: #1c1a18;
+    --ink: #f5f4f0;
+    --ink-soft: #d6d3d1;
+    --muted: #a8a29e;
+    --rule: #2e2b28;
+    --accent: #5ec2cc;
+    --accent-bg: #172729;
+    --warn-bg: #3a1e1e;
+    --warn-border: #c85a5a;
+    --warn-ink: #f2a2a2;
+    --code-bg: #262320;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { opacity: 0.78; }
+
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 36px 20px 72px;
+}
+@media (min-width: 640px) {
+  .wrap { padding: 56px 28px 96px; }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--ink); opacity: 1; }
+.site-brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink) !important;
+  letter-spacing: 0.04em;
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.site-nav-links a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.back-link:hover { color: var(--accent); opacity: 1; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: 18px;
+  margin: 0;
+  color: var(--ink);
+}
+.section-head a {
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.section-head a:hover { color: var(--accent); opacity: 1; }
+.pinned-card {
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  margin: 12px 0 24px;
+}
+.pinned-card h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  margin: 6px 0 8px;
+}
+.pinned-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.pinned-card h3 a:hover { color: var(--accent); opacity: 1; }
+.pinned-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.mast {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.mast h1 {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  letter-spacing: 0.02em;
+}
+.mast p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+article h1 {
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.38;
+  margin: 0 0 16px;
+}
+article h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 36px 0 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+article h3 {
+  font-size: 17px;
+  margin: 24px 0 10px;
+}
+article p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+}
+article strong { color: var(--ink); font-weight: 600; }
+article ul, article ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: var(--ink-soft);
+}
+article li { margin-bottom: 8px; }
+article blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+}
+article blockquote p:last-child { margin-bottom: 0; }
+article code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+article hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 32px 0;
+}
+article figure {
+  margin: 24px 0;
+  padding: 18px 16px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+article figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+article figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 20px 0;
+}
+.table-wrap table { margin: 0; min-width: 420px; }
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14.5px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+article th, article td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+article th {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--code-bg);
+}
+article tr:last-child td { border-bottom: 0; }
+article details {
+  margin: 20px 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+article details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+article details summary::-webkit-details-marker { display: none; }
+article details summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 13px;
+}
+article details[open] summary::before {
+  transform: rotate(90deg);
+}
+article details[open] summary {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+article details > *:last-child { margin-bottom: 0; }
+.copy-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.copy-btn:hover { opacity: 0.85; }
+.copy-hint { font-size: 13px; color: var(--muted); }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+.pager a {
+  color: var(--muted);
+  text-decoration: none;
+  max-width: 48%;
+}
+.pager a:hover { color: var(--accent); opacity: 1; }
+.heuristic-card {
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+}
+.heuristic-card blockquote {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.heuristic-card a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.heuristic-card a:hover { color: var(--accent); opacity: 1; }
+
+.issue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.issue-card {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.issue-card:first-child { padding-top: 4px; }
+.issue-card h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 6px 0 8px;
+}
+.issue-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.issue-card h2 a:hover { color: var(--accent); opacity: 1; }
+.issue-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="site-brand" href="../index.html">Daily</a>
+      <div class="site-nav-links"><a href="../index.html">今日</a><a href="../articles.html">认知拓展</a><a href="../heuristics.html">判断尺</a><a href="../care.html" class="active">备孕与下厨</a></div>
+    </nav>
+    <a class="back-link" href="../care.html">← 返回备孕与下厨</a>
+<article>
+  <div class="meta">
+    <span>2026-12-25 · 全程约 15 分钟</span>
+    <span class="badge">新手基础版</span>
+  </div>
+  <h1>姜丝清蒸三文鱼配白灼西兰花</h1>
+  <p><strong>营养亮点</strong>：三文鱼属低汞鱼类，全熟清蒸可补足维 D、DHA 与优质蛋白；搭配白灼西兰花补充叶酸、维 C 与膳食纤维，零油烟且有助软便降腹压。</p>
+<h2>2 人份食材清单</h2>
+<ul><li>去刺三文鱼排（或三文鱼块）250g（约 2 块；若暂无，可用同等重量无刺巴沙鱼柳或鳕鱼块替代）</li><li>西兰花半颗（约 250g，掰成一口大小的小朵，清水浸泡 5 分钟洗净）</li><li>姜 1 小块（切细丝）、葱 1 根（切段）</li><li>蒸鱼豉油（或生抽）1.5 勺、料酒半勺、食用油几滴、盐 1g（焯菜用）</li></ul>
+<h2>傻瓜步骤（全程约 15 分钟）</h2>
+<ol><li><strong>处理鱼肉</strong>：三文鱼洗净，用厨房纸吸干表面水分后装盘，淋半勺料酒，表面铺上姜丝与葱段。</li><li><strong>大火清蒸</strong>：蒸锅加水<strong>大火</strong>烧开至冒大汽，放入鱼盘加盖，<strong>大火蒸 8–10 分钟</strong>（视鱼块厚度；筷子能轻松扎透、切开内部完全变粉白不透明、无生芯即彻底全熟）。</li><li><strong>同步焯西兰花</strong>：趁蒸鱼间隙，另起小锅烧开半锅水，加 1g 盐和几滴油，下西兰花<strong>大火煮 2 分钟</strong>捞出沥水，装盘备用。</li><li><strong>倒水淋汁</strong>：鱼盘出锅后<strong>先倒掉盘底蒸出的汤汁</strong>，挑去葱姜，均匀淋上 1.5 勺蒸鱼豉油即可上桌（无需热油泼呛，零油烟）。</li></ol>
+<h2>今日厨房小常识</h2>
+<blockquote><p>蒸鱼务必<strong>水开再上锅</strong>，高温蒸汽能快速锁住鱼肉水分、不易变柴；出锅倒掉盘底汤汁能去掉大部分腥味。备孕期吃海鱼须彻底蒸熟，避开刺身或半生鱼芯。</p></blockquote>
+</article>
+    <footer class="footer">Daily · 每日认知拓展与生活笔记</footer>
+  </div>
+</body>
+</html>
